@@ -1,0 +1,148 @@
+[gd_scene load_steps=2 format=3 uid="uid://c6y3j8g7q1m8n"]
+
+[ext_resource type="Script" path="res://scenes/main.gd" id="1_script"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Root" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Workspace" type="VBoxContainer" parent="Root"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleBar" type="PanelContainer" parent="Root/Workspace"]
+layout_mode = 2
+
+[node name="TitleMargin" type="MarginContainer" parent="Root/Workspace/TitleBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="TitleText" type="Label" parent="Root/Workspace/TitleBar/TitleMargin"]
+layout_mode = 2
+text = "picateclas.ide - level_001.js"
+
+[node name="Content" type="HBoxContainer" parent="Root/Workspace"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="EditorPanel" type="PanelContainer" parent="Root/Workspace/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="EditorMargin" type="MarginContainer" parent="Root/Workspace/Content/EditorPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 16
+
+[node name="EditorStack" type="VBoxContainer" parent="Root/Workspace/Content/EditorPanel/EditorMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="FileTab" type="Label" parent="Root/Workspace/Content/EditorPanel/EditorMargin/EditorStack"]
+layout_mode = 2
+text = "src/Main.java"
+
+[node name="CodeLines" type="VBoxContainer" parent="Root/Workspace/Content/EditorPanel/EditorMargin/EditorStack"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="Hint" type="Label" parent="Root/Workspace/Content/EditorPanel/EditorMargin/EditorStack"]
+layout_mode = 2
+text = "Level 1 goal: clear the target pool for the Java Hello World. Whitespace is layout only; type any remaining target character."
+autowrap_mode = 2
+
+[node name="SidePanel" type="PanelContainer" parent="Root/Workspace/Content"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SideMargin" type="MarginContainer" parent="Root/Workspace/Content/SidePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Stats" type="VBoxContainer" parent="Root/Workspace/Content/SidePanel/SideMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ScoreLabel" type="Label" parent="Root/Workspace/Content/SidePanel/SideMargin/Stats"]
+layout_mode = 2
+text = "Code Points: 0"
+
+[node name="BugLabel" type="Label" parent="Root/Workspace/Content/SidePanel/SideMargin/Stats"]
+layout_mode = 2
+text = "Bugs: 0"
+
+[node name="TargetLabel" type="Label" parent="Root/Workspace/Content/SidePanel/SideMargin/Stats"]
+layout_mode = 2
+text = "Targets: 0/0"
+
+[node name="TargetPoolLabel" type="Label" parent="Root/Workspace/Content/SidePanel/SideMargin/Stats"]
+layout_mode = 2
+text = "Pool: loading..."
+autowrap_mode = 2
+
+[node name="FocusTitle" type="Label" parent="Root/Workspace/Content/SidePanel/SideMargin/Stats"]
+layout_mode = 2
+text = "Focus / typing cadence"
+
+[node name="FocusBar" type="ProgressBar" parent="Root/Workspace/Content/SidePanel/SideMargin/Stats"]
+layout_mode = 2
+max_value = 100.0
+value = 35.0
+show_percentage = false
+
+[node name="CadenceLabel" type="Label" parent="Root/Workspace/Content/SidePanel/SideMargin/Stats"]
+layout_mode = 2
+text = "Cadence: ready"
+
+[node name="DayLabel" type="Label" parent="Root/Workspace/Content/SidePanel/SideMargin/Stats"]
+layout_mode = 2
+text = "Day Time: 30.0s"
+
+[node name="DayBar" type="ProgressBar" parent="Root/Workspace/Content/SidePanel/SideMargin/Stats"]
+layout_mode = 2
+max_value = 30.0
+value = 30.0
+show_percentage = false
+
+[node name="StatusPanel" type="PanelContainer" parent="Root/Workspace"]
+layout_mode = 2
+
+[node name="StatusMargin" type="MarginContainer" parent="Root/Workspace/StatusPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="StatusLine" type="Label" parent="Root/Workspace/StatusPanel/StatusMargin"]
+layout_mode = 2
+text = "terminal: waiting for snippets..."
